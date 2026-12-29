@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Q-Sera doctor-guided hair concern assessment and consultation preparation.">
+<title>Q-Sera | Doctor-guided Hair Consultation</title>
+<style>
+:root{--ink:#17130f;--gold:#c9a34d;--gold2:#f0d78f;--cream:#f8f5ee;--muted:#716b61;--line:#e7dfd0;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+header{background:#17130f;color:white;border-bottom:1px solid #4b3919;position:sticky;top:0;z-index:10}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Georgia,serif;font-size:28px;letter-spacing:1px;color:var(--gold2);font-weight:bold}.logo span{font-size:11px;display:block;letter-spacing:3px;color:#eee;margin-top:-4px}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#f6f0e4;text-decoration:none;font-size:13px}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#17130f;font-weight:700;padding:12px 19px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.dark{background:#211a11;color:#f7e8c0;border:1px solid #9d7a35}.btn.light{background:#fff;border:1px solid var(--line)}
+.hero{background:radial-gradient(circle at 78% 35%,#493217 0,#21170d 33%,#15110d 70%);color:#fff;min-height:440px;display:flex;align-items:center}
+.hero-inner{max-width:1120px;margin:auto;padding:62px 22px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;width:100%}
+.eyebrow{color:var(--gold2);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,62px);line-height:1.06;margin:14px 0;color:#fff}
+.hero p{max-width:520px;color:#e5dccc;font-size:16px}
+.hero-art{min-height:280px;border:1px solid #8e6b2b;border-radius:180px 180px 24px 24px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#362513,#1c160f);box-shadow:0 0 60px #8c632833 inset;position:relative;overflow:hidden}
+.hero-art:before{content:"Q";font-family:Georgia,serif;font-size:210px;color:#d8b75f;opacity:.14;position:absolute}
+.bottle{z-index:1;width:150px;height:245px;background:linear-gradient(90deg,#ddd,#fff 30%,#eee 70%,#c9c9c9);border-radius:22px 22px 30px 30px;box-shadow:12px 18px 30px #0008;display:flex;align-items:center;justify-content:center;position:relative;color:#17130f;text-align:center;padding:15px}
+.bottle:before{content:"";position:absolute;top:-36px;width:62px;height:42px;background:#eee;border-radius:9px 9px 3px 3px}
+.bottle:after{content:"";position:absolute;top:-50px;width:48px;height:16px;background:#ddd;border-radius:7px 7px 0 0}
+.bottle strong{font-family:Georgia,serif;font-size:24px}.bottle small{display:block;font-size:9px;letter-spacing:1px;margin-top:9px}
+section{max-width:1120px;margin:auto;padding:62px 22px}
+.section-head{text-align:center;max-width:700px;margin:0 auto 30px}.section-head h2{font-family:Georgia,serif;font-size:34px;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 22px #241a0b08}
+.num{color:#a27b2b;font-weight:800;font-size:12px;letter-spacing:1px}.card h3{font-family:Georgia,serif;margin:8px 0;font-size:20px}.card p{color:var(--muted);font-size:14px;margin:0}
+.band{background:#21190f;color:#fff}.band-inner{max-width:1120px;margin:auto;padding:45px 22px;display:flex;align-items:center;justify-content:space-between;gap:25px}.band h2{font-family:Georgia,serif;margin:0 0 7px}.band p{color:#d8cebc;margin:0}
+footer{background:#120f0b;color:#d8cebc;padding:24px;text-align:center;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;padding:18px;overflow:auto}.modal.show{display:flex;align-items:flex-start;justify-content:center}
+.dialog{background:var(--cream);width:min(760px,100%);margin:25px auto;border-radius:20px;overflow:hidden;box-shadow:0 25px 80px #0005}
+.dialog-head{background:#1b150e;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font-family:Georgia,serif;margin:0}.close{background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.dialog-body{padding:24px}.progress{height:6px;background:#e5ddcf;border-radius:10px;margin-bottom:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.qtitle{font-family:Georgia,serif;font-size:25px;margin:5px 0 8px}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}
+.field{margin:13px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9d0c1;border-radius:10px;padding:12px;background:white;font:inherit;color:var(--ink)}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{border:1px solid #ddd2bf;background:white;border-radius:12px;padding:13px;text-align:left;cursor:pointer;font:inherit}.option.selected{border:2px solid #b58a36;background:#fff9e9}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.notice{background:#fff5dc;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:12px;color:#51432a;margin-top:18px}
+.result{background:white;border:1px solid var(--line);padding:18px;border-radius:14px}.result h3{font-family:Georgia,serif;margin:0 0 6px}
+.hidden{display:none!important}.doctor{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:15px}
+.doctor-list{font-size:14px;color:#4c463d}.tag{display:inline-block;background:#f1e4c5;color:#674b15;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:bold}
+@media(max-width:720px){nav{display:none}.hero-inner{grid-template-columns:1fr}.hero-art{min-height:230px}.cards{grid-template-columns:1fr 1fr}.band-inner{display:block}.band .btn{margin-top:18px}}
+@media(max-width:460px){.cards,.options{grid-template-columns:1fr}.dialog-body{padding:18px}.hero{min-height:auto}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a href="#" class="logo" style="text-decoration:none">Q-SERA<span>HAIR CARE</span></a><nav><a href="#about">About</a><a href="#pathways">Hair concerns</a><a href="#doctor">For doctors</a></nav><a class="btn" href="#start" onclick="openWizard();return false">Start assessment</a></div></header>
+<main>
+<div class="hero"><div class="hero-inner">
+<div><div class="eyebrow">Doctor-guided hair consultation</div><h1>Understand your hair concern. Start a conversation.</h1><p>A simple guided questionnaire to help patients organise their hair and scalp concerns before speaking with a qualified doctor.</p><button class="btn" onclick="openWizard()">Start patient questionnaire&nbsp; →</button></div>
+<div class="hero-art"><div class="bottle"><div><strong>Q-SERA</strong><small>FORTE<br>HAIR GROWTH SERUM<br><br>60 ml</small></div></div></div>
+</div></div>
+<section id="about"><div class="section-head"><div class="eyebrow">Q-Sera approach</div><h2>Better conversations begin with better information.</h2><p>Q-Sera provides a structured way to record hair concerns and prepare for a doctor-led discussion. It does not diagnose conditions or prescribe treatment.</p></div>
+<div class="cards">
+<div class="card"><div class="num">01 / PATIENT FIRST</div><h3>Understand the concern</h3><p>Record the pattern, duration and symptoms of the hair or scalp concern.</p></div>
+<div class="card"><div class="num">02 / CLINICAL REVIEW</div><h3>Doctor-led assessment</h3><p>A qualified doctor reviews the information and decides whether examination or tests are needed.</p></div>
+<div class="card"><div class="num">03 / INFORMED CARE</div><h3>Discuss suitable options</h3><p>Treatment options are discussed only after the doctor has assessed the patient.</p></div>
+</div></section>
+<section id="pathways"><div class="section-head"><div class="eyebrow">Six concern pathways</div><h2>What best describes your concern?</h2><p>These are starting points for a consultation, not medical diagnoses.</p></div>
+<div class="cards">
+<div class="card"><div class="num">01</div><h3>Receding hairline</h3><p>Hairline or temple thinning.</p></div>
+<div class="card"><div class="num">02</div><h3>Crown thinning</h3><p>Reduced coverage around the crown.</p></div>
+<div class="card"><div class="num">03</div><h3>Diffuse thinning</h3><p>Reduced hair volume across the scalp.</p></div>
+<div class="card"><div class="num">04</div><h3>Excessive shedding</h3><p>More hair fall during washing or combing.</p></div>
+<div class="card"><div class="num">05</div><h3>Patchy hair loss</h3><p>One or more distinct areas of hair loss.</p></div>
+<div class="card"><div class="num">06</div><h3>Scalp / hair quality</h3><p>Itching, flaking, irritation, dryness or breakage.</p></div>
+</div></section>
+<div class="band" id="doctor"><div class="band-inner"><div><h2>For doctors and healthcare professionals</h2><p>Review the patient's answers and document your own clinical recommendation.</p></div><button class="btn" onclick="openDoctor()">Open doctor review demo</button></div></div>
+</main>
+<footer>© <span id="year"></span> Q-Sera. This website is an informational consultation aid, not a diagnostic or emergency service.</footer>
+
+<div class="modal" id="wizard"><div class="dialog">
+<div class="dialog-head"><div><div class="eyebrow">Q-Sera patient assessment</div><h2>Let's understand your concern</h2></div><button class="close" onclick="closeWizard()">×</button></div>
+<div class="dialog-body"><div class="progress"><span id="bar"></span></div><div id="stepContent"></div><div class="actions"><button class="btn light" id="back" onclick="prevStep()">Back</button><button class="btn" id="next" onclick="nextStep()">Continue →</button></div>
+<div class="notice">Your answers in this demo stay in this browser session and are not sent to a doctor. Do not enter highly sensitive personal information. For a real service, secure data handling and doctor access controls must be added.</div></div>
+</div></div>
+
+<div class="modal" id="doctorModal"><div class="dialog">
+<div class="dialog-head"><div><div class="eyebrow">Demonstration only</div><h2>Doctor review</h2></div><button class="close" onclick="closeDoctor()">×</button></div>
+<div class="dialog-body"><p class="hint">This demo displays the most recent questionnaire completed in this browser. It is not a secure doctor portal.</p><div id="doctorContent" class="result">No patient questionnaire has been completed in this browser yet.</div>
+<div class="field"><label for="doctorChoice">Doctor's documented recommendation (demo)</label><select id="doctorChoice"><option value="">Select after clinical assessment</option><option>Option A — Q-Sera Forte discussion</option><option>Option B — Alternative treatment discussion</option><option>Option C — Combination / adjunctive care discussion</option><option>Option D — Further evaluation / referral</option></select></div>
+<div class="field"><label for="doctorNotes">Doctor's notes</label><textarea id="doctorNotes" rows="3" placeholder="Enter clinical notes in a real, secure system only."></textarea></div>
+<button class="btn" onclick="saveDoctorDemo()">Save demo recommendation</button><p id="doctorSaved" class="hint"></p>
+</div></div></div>
+
+<script>
+const questions=[
+ {title:"A little about you",hint:"These details help the doctor understand the context.",fields:[
+  {id:"age",label:"Your age",type:"number",placeholder:"e.g. 32"},
+  {id:"gender",label:"Gender",type:"select",options:["Prefer not to say","Female","Male","Other"]},
+  {id:"duration",label:"How long have you noticed the concern?",type:"select",options:["Less than 1 month","1–3 months","3–6 months","6–12 months","More than 1 year"]}
+ ]},
+ {title:"What is your main hair concern?",hint:"Choose the closest description. The doctor will make the clinical assessment.",type:"choice",id:"concern",options:[
+  ["Receding hairline","Hairline or temple thinning"],["Crown thinning","Reduced coverage around the crown"],["Diffuse thinning","Hair looks thinner across the scalp"],["Excessive shedding","More hair fall than usual"],["Patchy hair loss","One or more distinct bald patches"],["Scalp / hair quality","Itching, flakes, irritation, dryness or breakage"]
+ ]},
+ {title:"When and where do you notice it?",hint:"Choose any that apply.",type:"multi",id:"pattern",options:["Front / hairline","Temples","Crown / vertex","Top of scalp","All over the scalp","Small separate patches","Mainly during washing or combing","Not sure"]},
+ {title:"Do you have scalp symptoms?",hint:"Select the symptoms you have, if any.",type:"multi",id:"symptoms",options:["No noticeable scalp symptoms","Itching","Flaking / dandruff","Redness / irritation","Pain or tenderness","Pimples / sores","Excess oiliness","Dryness"]},
+ {title:"A few background questions",hint:"These details can help the doctor decide what to explore next.",fields:[
+  {id:"family",label:"Family history of hair loss?",type:"select",options:["Yes","No","Not sure"]},
+  {id:"treatment",label:"Have you used any hair-loss treatment before?",type:"select",options:["No","Yes, currently","Yes, in the past"]},
+  {id:"other",label:"Any recent illness, major stress, medication change or significant weight change?",type:"select",options:["Yes","No","Not sure"]}
+ ]},
+ {title:"Anything else the doctor should know?",hint:"Optional. Avoid including highly sensitive information in this demo.",fields:[
+  {id:"notes",label:"Additional details",type:"textarea",placeholder:"Describe when it started, what changed, or any other concern."},
+  {id:"contact",label:"Name or reference (optional)",type:"text",placeholder:"Optional patient reference"}
+ ]}
+];
+let step=0,answers={};
+function openWizard(){document.getElementById('wizard').classList.add('show');renderStep()}
+function closeWizard(){document.getElementById('wizard').classList.remove('show')}
+function openDoctor(){renderDoctor();document.getElementById('doctorModal').classList.add('show')}
+function closeDoctor(){document.getElementById('doctorModal').classList.remove('show')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderStep(){
+ const q=questions[step],root=document.getElementById('stepContent');document.getElementById('bar').style.width=((step+1)/questions.length*100)+'%';
+ let out=`<div class="qtitle">${q.title}</div><p class="hint">${q.hint}</p>`;
+ if(q.type==='choice'||q.type==='multi'){
+  out+='<div class="options">'+q.options.map((o,i)=>{let label=Array.isArray(o)?o[0]:o,desc=Array.isArray(o)?o[1]:'',selected=(q.type==='multi'?(answers[q.id]||[]).includes(label):answers[q.id]===label);return `<button class="option ${selected?'selected':''}" onclick="pick('${q.id}',${JSON.stringify(label)},'${q.type}')"><b>${esc(label)}</b>${desc?`<br><small>${esc(desc)}</small>`:''}</button>`}).join('')+'</div>';
+ }else{
+  out+=(q.fields||[]).map(f=>{let v=answers[f.id]||'';let el=f.type==='select'?`<select id="${f.id}"><option value="">Choose</option>${f.options.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:f.type==='textarea'?`<textarea id="${f.id}" rows="4" placeholder="${esc(f.placeholder||'')}">${esc(v)}</textarea>`:`<input id="${f.id}" type="${f.type}" value="${esc(v)}" placeholder="${esc(f.placeholder||'')}" ${f.type==='number'?'min="18" max="100"':''}>`;return `<div class="field"><label for="${f.id}">${f.label}</label>${el}</div>`}).join('');
+ }
+ root.innerHTML=out;document.getElementById('back').style.visibility=step===0?'hidden':'visible';document.getElementById('next').textContent=step===questions.length-1?'Review answers →':'Continue →';
+}
+function pick(id,value,type){if(type==='multi'){let a=answers[id]||[];answers[id]=a.includes(value)?a.filter(x=>x!==value):[...a.filter(x=>x!=="No noticeable scalp symptoms"),value];if(value==="No noticeable scalp symptoms")answers[id]=[value]}else answers[id]=value;renderStep()}
+function collect(){let q=questions[step];(q.fields||[]).forEach(f=>{let el=document.getElementById(f.id);if(el)answers[f.id]=el.value.trim()})}
+function nextStep(){collect();if(step<questions.length-1){step++;renderStep()}else{renderSummary()}}
+function prevStep(){collect();if(step>0){step--;renderStep()}}
+function classify(){let c=answers.concern||'Not selected';return c}
+function renderSummary(){
+ let c=classify();let html=`<div class="qtitle">Your answers are ready for doctor review</div><p class="hint">This is a summary of what you reported, not a diagnosis or treatment recommendation.</p><div class="result"><span class="tag">PATIENT-REPORTED CONCERN</span><h3>${esc(c)}</h3><p><b>Duration:</b> ${esc(answers.duration||'Not provided')}</p><p><b>Areas / pattern:</b> ${esc((answers.pattern||[]).join(', ')||'Not provided')}</p><p><b>Scalp symptoms:</b> ${esc((answers.symptoms||[]).join(', ')||'Not provided')}</p><p><b>Age:</b> ${esc(answers.age||'Not provided')} &nbsp; <b>Gender:</b> ${esc(answers.gender||'Not provided')}</p></div><div class="field"><label><input type="checkbox" id="consent" style="width:auto"> I understand this is not a diagnosis and a doctor must assess my concern.</label></div>`;
+ document.getElementById('stepContent').innerHTML=html;document.getElementById('back').style.visibility='visible';document.getElementById('next').textContent='Finish';document.getElementById('next').onclick=finish;
+}
+function finish(){if(!document.getElementById('consent')?.checked){alert('Please confirm the statement before finishing.');return}sessionStorage.setItem('qseraDemoPatient',JSON.stringify(answers));document.getElementById('stepContent').innerHTML='<div class="result"><span class="tag">QUESTIONNAIRE COMPLETED</span><h3>Thank you.</h3><p>Your answers are ready to be discussed with a qualified doctor.</p><p><b>In this demo, your answers have not been sent to anyone.</b></p></div>';document.getElementById('back').style.visibility='hidden';document.getElementById('next').textContent='Close';document.getElementById('next').onclick=()=>{closeWizard();document.getElementById('next').onclick=nextStep;step=0;answers={}}}
+function renderDoctor(){let raw=sessionStorage.getItem('qseraDemoPatient');if(!raw){document.getElementById('doctorContent').innerHTML='No patient questionnaire has been completed in this browser yet.';return}let a=JSON.parse(raw);document.getElementById('doctorContent').innerHTML=`<span class="tag">DEMO PATIENT SUMMARY</span><h3>${esc(a.concern||'Concern not selected')}</h3><div class="doctor-list"><p><b>Age / gender:</b> ${esc(a.age||'—')} / ${esc(a.gender||'—')}</p><p><b>Duration:</b> ${esc(a.duration||'—')}</p><p><b>Pattern:</b> ${esc((a.pattern||[]).join(', ')||'—')}</p><p><b>Scalp symptoms:</b> ${esc((a.symptoms||[]).join(', ')||'—')}</p><p><b>Family history:</b> ${esc(a.family||'—')}</p><p><b>Previous treatment:</b> ${esc(a.treatment||'—')}</p><p><b>Other factors:</b> ${esc(a.other||'—')}</p><p><b>Additional notes:</b> ${esc(a.notes||'—')}</p></div>`}
+function saveDoctorDemo(){let c=document.getElementById('doctorChoice').value;if(!c){alert('Select a demo recommendation first.');return}document.getElementById('doctorSaved').textContent='Demo recommendation recorded on this screen only. It has not been transmitted or stored in a secure patient record.'}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
